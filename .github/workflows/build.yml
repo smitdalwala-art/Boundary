@@ -13,8 +13,6 @@ jobs:
       - run: mkdir -p www && cp index.html www/
       - run: npm install
       - run: npx cap add android
-      - run: mkdir -p assets && cp icon.png assets/icon-only.png
-      - run: npx @capacitor/assets generate --android --iconBackgroundColor '#14402d' --iconBackgroundColorDark '#14402d'
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: mv android/app/build/outputs/apk/debug/app-debug.apk Boundary.apk
